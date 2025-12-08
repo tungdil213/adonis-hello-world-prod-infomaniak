@@ -1,8 +1,9 @@
 import env from '#start/env'
+import app from '@adonisjs/core/services/app'
 import { defineConfig } from '@adonisjs/lucid'
 
 const dbConfig = defineConfig({
-  connection: 'mysql',
+  connection: env.get('DB_CONNECTION'),
   connections: {
     mysql: {
       client: 'mysql2',
@@ -12,6 +13,16 @@ const dbConfig = defineConfig({
         user: env.get('DB_USER'),
         password: env.get('DB_PASSWORD'),
         database: env.get('DB_DATABASE'),
+      },
+      migrations: {
+        naturalSort: true,
+        paths: ['database/migrations'],
+      },
+    },
+    sqlite: {
+      client: 'sqlite',
+      connection: {
+        filename: app.tmpPath('db.sqlite3'),
       },
       migrations: {
         naturalSort: true,
