@@ -16,4 +16,8 @@ export default defineConfig({
       reload: ['resources/views/**/*.edge'],
     }),
   ],
+  server: {
+    host: '0.0.0.0', // si tu développes dans un conteneur ou sur un autre device
+    allowedHosts: ['test.herric.de'], // <- on autorise ce domaine
+  },
 })
